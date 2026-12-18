@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --btn: #eef1f8;
+    --btn-hover: #e2e7f3;
+    --text: #111827;
+    --sub: #4b5563;
+    --border: #d1d5db;
+    --accent: #2563eb;
+    --accent-alt: #f59e0b;
+    --icon-filter: none;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --btn: #334155;
+    --btn-hover: #475569;
+    --text: #f8fafc;
+    --sub: #cbd5e1;
+    --border: #475569;
+    --accent: #38bdf8;
+    --accent-alt: #fbbf24;
+    --icon-filter: invert(1);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px 40px;
+}
+
+.theme-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+}
+
+.theme-btn img {
+    width: 20px;
+    height: 20px;
+    filter: var(--icon-filter);
+}
+
+main {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px 25px;
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+main.wide {
+    max-width: 560px;
+}
+
+main.projects-box {
+    max-width: 740px;
+}
+
+main > img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.88rem;
+    color: var(--sub);
+    margin-bottom: 22px;
+}
+
+.about-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.btn-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--btn);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+    border-color: var(--accent);
+}
+
+.projects-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 25px;
+}
+
+.project-card {
+    background-color: var(--btn);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-icon {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    filter: var(--icon-filter);
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.project-title {
+    font-weight: 600;
+    color: var(--accent-alt);
+}
+
+.project-desc {
+    font-size: 0.9rem;
+    color: var(--sub);
+    line-height: 1.45;
+}
+
+.project-link,
+.back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.project-link:hover,
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    margin: 10px 0 16px;
+}
+
+footer {
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+footer a {
+    display: flex;
+    align-items: center;
+}
+
+footer img {
+    width: 28px;
+    height: 28px;
+    filter: var(--icon-filter);
+}
+
+@media (max-width: 560px) {
+    .project-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

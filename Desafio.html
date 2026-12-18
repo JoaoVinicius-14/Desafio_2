@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Programa Trilhas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
+        <img src="sol.svg" alt="Tema" id="themeIcon">
+    </button>
+
+    <main>
+        <img src="foto_perfil.jpg" alt="Foto de perfil">
+        <h1>João Vinícius Moreira Conceição</h1>
+        <p class="subtitle">Estudante de Desenvolvimento Front-end pelo Programa Trilhas</p>
+
+        <a href="Projetos.html" class="btn-link">
+            <button class="btn">Veja meus projetos</button>
+        </a>
+
+        <a href="Sobre.html" class="btn-link">
+            <button class="btn">Sobre mim</button>
+        </a>
+
+        <footer>
+            <a href="https://github.com/JoaoVinicius-14" target="_blank" aria-label="GitHub">
+                <img src="github.svg" alt="GitHub">
+            </a>
+            <a href="https://www.linkedin.com/in/jo%C3%A3ovin%C3%ADcius1404/?isSelfProfile=true" target="_blank" aria-label="LinkedIn">
+                <img src="linkedin.svg" alt="LinkedIn">
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        const btn = document.getElementById('themeBtn');
+        const icon = document.getElementById('themeIcon');
+
+        function atualizarTema() {
+            const escuro = document.body.classList.contains('dark');
+            icon.src = escuro ? 'sol.svg' : 'lua.svg';
+        }
+
+        if (localStorage.getItem('tema') !== 'claro') {
+            document.body.classList.add('dark');
+        }
+        atualizarTema();
+
+        btn.onclick = function () {
+            document.body.classList.toggle('dark');
+            const escuro = document.body.classList.contains('dark');
+            localStorage.setItem('tema', escuro ? 'escuro' : 'claro');
+            atualizarTema();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mim - Programa Trilhas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema">
+        <img src="sol.svg" alt="Tema" id="themeIcon">
+    </button>
+
+    <main class="wide">
+        <h1>João Vinícius</h1>
+
+        <p class="about-text">
+            Sou um estudante universitário da UFMA no curso de Bacharelado Interdisciplinar em Ciência e Tecnologia,
+            apaixonado por filmes e jogos.
+        </p>
+        <p class="about-text">
+            Busco uma oportunidade em projetos que possam agregar à minha carreira.
+        </p>
+
+        <a href="Desafio.html" class="back-link">&larr; Voltar para o Perfil</a>
+
+        <footer>
+            <a href="https://github.com/JoaoVinicius-14" target="_blank" aria-label="GitHub">
+                <img src="github.svg" alt="GitHub">
+            </a>
+            <a href="https://www.linkedin.com/in/jo%C3%A3ovin%C3%ADcius1404/?isSelfProfile=true" target="_blank" aria-label="LinkedIn">
+                <img src="linkedin.svg" alt="LinkedIn">
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        const btn = document.getElementById('themeBtn');
+        const icon = document.getElementById('themeIcon');
+
+        function atualizarTema() {
+            const escuro = document.body.classList.contains('dark');
+            icon.src = escuro ? 'sol.svg' : 'lua.svg';
+        }
+
+        if (localStorage.getItem('tema') !== 'claro') {
+            document.body.classList.add('dark');
+        }
+        atualizarTema();
+
+        btn.onclick = function () {
+            document.body.classList.toggle('dark');
+            const escuro = document.body.classList.contains('dark');
+            localStorage.setItem('tema', escuro ? 'escuro' : 'claro');
+            atualizarTema();
+        };
+    </script>
+</body>
+</html>
